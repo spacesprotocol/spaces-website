@@ -7,7 +7,7 @@ template = "docs/page.html"
 
 # Spaces client
 
-> If you just want a handle, you don't need any of this - the [Nacho app](https://nacho.io) buys and manages handles on iOS and Android, no node and no account required.
+> If you just want a keyname, you don't need any of this - the [Nacho app](https://nacho.io) buys and manages keynames on iOS and Android, no node and no account required.
 
 ## CLI
 

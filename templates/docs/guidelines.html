@@ -231,11 +231,11 @@
 
         <div class="mb-20" id="sovereignty">
   <h2 class="text-xl font-bold text-txt-primary tracking-tight mb-3">Badges</h2>
-  <p class="doc-p mb-6">Use <code>fabric.badge(resolved)</code> to determine how to display a handle. The badge communicates the trust level to users at a glance - like a verified checkmark on social media.</p>
+  <p class="doc-p mb-6">Use <code>fabric.badge(resolved)</code> to determine how to display a keyname. The badge communicates the trust level to users at a glance - like a verified checkmark on social media.</p>
 
   <!-- Sovereign in context: Nostr chat -->
   <h3 class="text-[15px] font-bold text-txt-primary mb-4" id="badge-sovereign">Orange <span class="font-mono text-[12px] text-txt-muted font-normal ml-1">badge() = "Orange"</span></h3>
-  <p class="doc-p mb-5">Handle is sovereign (finalized on Bitcoin) and verified against a trusted anchor. The orange checkmark is the highest trust level.</p>
+  <p class="doc-p mb-5">Keyname is sovereign (finalized on Bitcoin) and verified against a trusted anchor. The orange checkmark is the highest trust level.</p>
 
   <div class="flex items-center justify-center my-10">
     <!-- iPhone 15 -->
@@ -303,15 +303,15 @@
     </div>
   </div>
   <div class="text-center mt-4 mb-10">
-    <span class="font-mono text-[11px] text-txt-muted">A messaging app showing the orange sovereign badge next to the handle in the chat header</span>
+    <span class="font-mono text-[11px] text-txt-muted">A messaging app showing the orange sovereign badge next to the keyname in the chat header</span>
   </div>
 
   <!-- Pending -->
   <h3 class="text-[15px] font-bold text-txt-primary mb-4" id="badge-unverified">Unverified <span class="font-mono text-[12px] text-txt-muted font-normal ml-1">badge() = "Unverified"</span></h3>
-  <p class="doc-p mb-5">No trust anchor has been pinned (neither trusted nor semi-trusted). The handle was resolved against peer-observed state only. Apps should indicate that verification is not active.</p>
+  <p class="doc-p mb-5">No trust anchor has been pinned (neither trusted nor semi-trusted). The keyname was resolved against peer-observed state only. Apps should indicate that verification is not active.</p>
 
   <h3 class="text-[15px] font-bold text-txt-primary mb-4" id="badge-none">None <span class="font-mono text-[12px] text-txt-muted font-normal ml-1">badge() = "None"</span></h3>
-  <p class="doc-p mb-5"><strong>No badge.</strong> The handle was verified against a semi-trusted anchor but is not sovereign, or it is pending or dependent. Display it like a regular username - no checkmark, no warning. The absence of the badge <em>is</em> the signal.</p>
+  <p class="doc-p mb-5"><strong>No badge.</strong> The keyname was verified against a semi-trusted anchor but is not sovereign, or it is pending or dependent. Display it like a regular username - no checkmark, no warning. The absence of the badge <em>is</em> the signal.</p>
 
   <div class="bg-surface border border-border rounded-lg p-5 my-8">
     <div class="text-[11px] text-txt-muted mb-3 app">Example: contact list with trusted anchor pinned</div>
@@ -379,7 +379,7 @@
       <tbody class="text-[12px]">
       <tr class="border-b border-border-subtle"><td class="px-5 py-3 font-mono text-accent font-semibold">Orange</td><td class="px-5 py-3 text-txt-secondary">Sovereign + verified against trusted anchor</td><td class="px-5 py-3"><svg class="inline-block align-middle" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.855-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.69-.13.636-.08 1.297.144 1.907-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.61-.273 1.271-.143 1.908.13.635.433 1.22.877 1.689.47.443 1.054.747 1.687.878.635.13 1.296.079 1.907-.145.271.587.702 1.087 1.242 1.442.54.355 1.17.555 1.816.574.646-.02 1.274-.218 1.815-.574.54-.355.971-.855 1.244-1.442.61.224 1.271.273 1.908.143.635-.13 1.22-.433 1.689-.877.443-.47.747-1.054.878-1.689.13-.635.079-1.296-.145-1.908.588-.273 1.088-.704 1.444-1.244.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="#e0722e"/></svg> <span class="text-txt-muted ml-1">Orange checkmark</span></td></tr>
       <tr class="border-b border-border-subtle"><td class="px-5 py-3 font-mono text-sp-yellow font-semibold">Unverified</td><td class="px-5 py-3 text-txt-secondary">No trust anchor pinned - resolved against peer-observed state only</td><td class="px-5 py-3"><span class="text-[9px] font-semibold px-1.5 py-0.5 rounded-md uppercase" style="background:rgba(212,169,78,.12);color:#d4a94e;letter-spacing:.03em">unverified</span></td></tr>
-      <tr><td class="px-5 py-3 font-mono text-txt-muted font-semibold">None</td><td class="px-5 py-3 text-txt-secondary">Verified against semi-trusted anchor but not sovereign, or handle is pending/dependent</td><td class="px-5 py-3 text-txt-muted">No badge - display as regular username</td></tr>
+      <tr><td class="px-5 py-3 font-mono text-txt-muted font-semibold">None</td><td class="px-5 py-3 text-txt-secondary">Verified against semi-trusted anchor but not sovereign, or keyname is pending/dependent</td><td class="px-5 py-3 text-txt-muted">No badge - display as regular username</td></tr>
       </tbody>
     </table>
   </div>
@@ -398,8 +398,8 @@
   <p class="doc-p mb-4">Spaces is purely Bitcoin-native PKI. Trust is derived from Bitcoin's proof of work, not from HTTPS certificates, DNS, or any external authority. A trust ID is computed locally by reading Bitcoin blocks. No server can grant or revoke trust.</p>
   <p class="doc-p mb-6">Not every user will run their own verifier (such as <a href="/docs/use/trust-anchor/">Veritas</a>). Fabric provides three trust pools so apps can offer a reasonable experience out of the box while preserving the path to full verification.</p>
 
-  <p class="doc-p mb-4"><strong>Observed</strong> - automatically populated from peers. This is always present and is used for best-effort resolution. On its own, <code>badge()</code> returns <code>Unverified</code> for all handles.</p>
-  <p class="doc-p mb-4"><strong>Semi-trusted</strong> - apps may pre-fill this from a source they control (e.g. an anchor served over HTTPS from your own backend). This is a pragmatic concession: HTTPS is not trustless, but it prevents every handle from showing as <code>Unverified</code> on first launch. Semi-trusted anchors will never produce <code>Orange</code> badges.</p>
+  <p class="doc-p mb-4"><strong>Observed</strong> - automatically populated from peers. This is always present and is used for best-effort resolution. On its own, <code>badge()</code> returns <code>Unverified</code> for all keynames.</p>
+  <p class="doc-p mb-4"><strong>Semi-trusted</strong> - apps may pre-fill this from a source they control (e.g. an anchor served over HTTPS from your own backend). This is a pragmatic concession: HTTPS is not trustless, but it prevents every keyname from showing as <code>Unverified</code> on first launch. Semi-trusted anchors will never produce <code>Orange</code> badges.</p>
   <p class="doc-p mb-4"><strong>Trusted</strong> - reserved for anchors the user has explicitly verified, either by scanning a QR code or from an embedded verifier that permissionlessly computes the trust ID from Bitcoin blocks. This is the only pool that can produce <code>Orange</code> badges. Apps must not write to this pool on the user's behalf unless they embed a local verifier.</p>
   <p class="doc-p mb-6">The <a href="/docs/use/trust-anchor/">Veritas app</a> is the easiest way for users to obtain a permissionless trust ID without running a Bitcoin full node. It syncs from a checkpoint, verifies the Bitcoin header chain, and computes the trust ID locally.</p>
 
@@ -528,7 +528,7 @@
   </div>
 
   <h3 class="text-[15px] font-bold text-txt-primary mb-4" id="staleness">Handling staleness</h3>
-  <p class="doc-p mb-6">Once a trusted anchor is pinned, <code>badge()</code> can return <code>Orange</code> for sovereign handles verified against it for <strong>up to 14 days</strong>. Handles committed after the pinned anchor (in a newer root) won't return <code>Orange</code>. If a semi-trusted anchor covers the newer root they may still return <code>None</code> rather than <code>Unverified</code>.</p>
+  <p class="doc-p mb-6">Once a trusted anchor is pinned, <code>badge()</code> can return <code>Orange</code> for sovereign keynames verified against it for <strong>up to 14 days</strong>. Keynames committed after the pinned anchor (in a newer root) won't return <code>Orange</code>. If a semi-trusted anchor covers the newer root they may still return <code>None</code> rather than <code>Unverified</code>.</p>
 
   <div class="flex flex-col md:flex-row items-start justify-center gap-8 my-12">
 
@@ -693,7 +693,7 @@
     </div>
   </div>
 
-  <p class="doc-p mb-5"><strong>Notice that the orange checkmark only appears after the QR scan</strong> - and only for handles where <code>.sovereignty</code> is "final." Before the scan, no one gets a checkmark because the app can't prove anything from an unverified peer anchor. Dave showed "unverified" because his handle was committed in a newer root than the peer anchor; after re-syncing from a trusted source, his sovereignty is confirmed and the checkmark appears. Bob has no badge either way - he's pending, not sovereign.</p>
+  <p class="doc-p mb-5"><strong>Notice that the orange checkmark only appears after the QR scan</strong> - and only for keynames where <code>.sovereignty</code> is "final." Before the scan, no one gets a checkmark because the app can't prove anything from an unverified peer anchor. Dave showed "unverified" because his keyname was committed in a newer root than the peer anchor; after re-syncing from a trusted source, his sovereignty is confirmed and the checkmark appears. Bob has no badge either way - he's pending, not sovereign.</p>
 </div>
 
 <!-- ═══ SUMMARY ═══ -->

@@ -1,13 +1,13 @@
 +++
-title = "Handles"
+title = "Keynames"
 description = "Sovereign individual identities within a community Space"
 weight = 10
 template = "docs/page.html"
 +++
 
-# Handles
+# Keynames
 
-A Handle (aka "subspace", "subname" or "sub") is an individual identity within a Space. In the handle `alice@bitcoin`, **alice** is the subspace and **@bitcoin** is the top-level Space. Other examples: `bob@nostr`, `mike@x`.
+A Keyname (aka "subspace", "subname" or "sub") is an individual identity within a Space. In the keyname `alice@bitcoin`, **alice** is the subspace and **@bitcoin** is the top-level Space. Other examples: `bob@nostr`, `mike@x`.
 
 ## How they work
 
@@ -15,14 +15,14 @@ Top-level Spaces are acquired through on-chain auctions. Subspaces are issued **
 
 ## Sovereignty
 
-Once issued, a handle is **sovereign and non-revocable**. It functions entirely off-chain, indefinitely, without renewal or any on-chain interaction. The owner holds a certificate - a cryptographic proof of ownership - that remains valid even if the operator disappears.
+Once issued, a keyname is **sovereign and non-revocable**. It functions entirely off-chain, indefinitely, without renewal or any on-chain interaction. The owner holds a certificate - a cryptographic proof of ownership - that remains valid even if the operator disappears.
 
 ## Certificates
 
 A certificate proves two things:
 
-- **Inclusion**: the handle exists in the committed Merkle tree.
-- **Non-existence in prior roots**: the handle was not present in any previous commitment, preventing double-issuance.
+- **Inclusion**: the keyname exists in the committed Merkle tree.
+- **Non-existence in prior roots**: the keyname was not present in any previous commitment, preventing double-issuance.
 
 To keep certificates compact, recursive zk-SNARK or STARK proofs can compress the full chain of non-existence checks into a single succinct proof.
 

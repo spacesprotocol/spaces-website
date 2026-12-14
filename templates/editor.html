@@ -76,7 +76,7 @@
                     Record Editor
                 </h1>
                 <p class="fade-up fd3 text-[15px] text-txt-secondary max-w-lg mx-auto leading-relaxed mb-12">
-                    Attach records such as payment addresses, identities, and metadata to your handle - signed locally, broadcast to the relay network                </p>
+                    Attach records such as payment addresses, identities, and metadata to your keyname - signed locally, broadcast to the relay network                </p>
                 <div class="fade-up fd4 flex items-center justify-center gap-5 font-mono text-[11px] text-txt-muted">
                 <span class="flex items-center gap-1.5">
                     <iconify-icon icon="solar:document-text-linear" class="text-txt-secondary text-xs"></iconify-icon>
@@ -104,7 +104,7 @@
             <!-- Query / Resolve bar -->
             <div class="fade-up fd4 mb-5">
                 <div class="flex items-center gap-2 mb-2">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-muted">Handle</span>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-txt-muted">Keyname</span>
                 </div>
                 <div class="relative flex items-center bg-surface border border-border rounded-lg p-1.5 shadow-card focus-within:border-accent/40 transition-colors">
                     <div class="pl-3 text-txt-muted">
@@ -225,7 +225,7 @@
                                             </div>
                                             <div class="text-left">
                                                 <div class="font-mono text-[12px] font-medium text-txt-primary">Drop .spacecert or click to browse</div>
-                                                <div class="font-mono text-[9px] text-txt-muted">Contains your handle certificate &amp; Merkle proofs</div>
+                                                <div class="font-mono text-[9px] text-txt-muted">Contains your keyname certificate &amp; Merkle proofs</div>
                                             </div>
                                         </div>
                                     </div>
@@ -334,7 +334,7 @@
 
     // ── CERT FILE HANDLING ──
     let certBytes = null;    // ArrayBuffer - raw .spacecert bytes for WASM
-    let certHandleName = ''; // extracted handle name
+    let certHandleName = ''; // extracted keyname name
     let certFileName = '';
 
     const certFileInput = $('certFileInput');
@@ -353,7 +353,7 @@
             certBytes = e.target.result; // ArrayBuffer
             certFileName = file.name;
 
-            // Extract handle name from filename (e.g. "alice@bitcoin.spacecert" → "alice@bitcoin")
+            // Extract keyname name from filename (e.g. "alice@bitcoin.spacecert" → "alice@bitcoin")
             certHandleName = file.name.replace(/\.spacecert$/i, '');
 
             // Update UI
@@ -402,7 +402,7 @@
         if (e.dataTransfer.files.length) loadCertFile(e.dataTransfer.files[0]);
     });
 
-    // Also handle drop on the whole zone (covers the invisible input too)
+    // Also keyname drop on the whole zone (covers the invisible input too)
     certDropZone.addEventListener('dragover', (e) => e.preventDefault());
     certDropZone.addEventListener('drop', (e) => {
         e.preventDefault();
@@ -410,14 +410,14 @@
         if (e.dataTransfer.files.length) loadCertFile(e.dataTransfer.files[0]);
     });
 
-    // ── RESOLVE HANDLE (load existing records via Fabric) ──
+    // ── RESOLVE KEYNAME (load existing records via Fabric) ──
     async function resolveHandle() {
-        const handle = $('handleInput').value.trim();
+        const keyname = $('handleInput').value.trim();
         const btn = $('resolveBtn');
         const status = $('resolveStatus');
 
-        if (!handle) {
-            showToast('Enter a handle to resolve', 'error');
+        if (!keyname) {
+            showToast('Enter a keyname to resolve', 'error');
             $('handleInput').focus();
             return;
         }
@@ -428,19 +428,19 @@
         try {
             const { fab } = await loadFabric();
             const [resolved, exportedCert] = await Promise.all([
-                fab.resolve(handle),
-                fab.export(handle).catch(() => null),
+                fab.resolve(keyname),
+                fab.export(keyname).catch(() => null),
             ]);
 
             // Auto-fill cert if export succeeded
             if (exportedCert && !certBytes) {
                 const bytes = exportedCert instanceof Uint8Array ? exportedCert : new Uint8Array(exportedCert);
                 certBytes = bytes.buffer;
-                certHandleName = handle;
-                certFileName = handle + '.spacecert';
+                certHandleName = keyname;
+                certFileName = keyname + '.spacecert';
                 $('certDropZone').classList.add('hidden');
                 $('certLoaded').classList.remove('hidden');
-                $('certHandle').textContent = handle;
+                $('certHandle').textContent = keyname;
                 $('certFileName').textContent = certFileName;
                 $('certSize').textContent = formatBytes(certBytes.byteLength);
             }
@@ -459,17 +459,17 @@
                 status.innerHTML = `<div class="flex items-center gap-2 font-mono text-[10px] flex-wrap">
                   <span class="w-[5px] h-[5px] rounded-full bg-sp-green shadow-[0_0_5px_#3fbc8b] shrink-0"></span>
                   <span class="text-sp-green font-semibold">Loaded ${recCount} record${recCount !== 1 ? 's' : ''} for</span>
-                  <span class="text-accent font-bold">${escHtml(handle)}</span>
+                  <span class="text-accent font-bold">${escHtml(keyname)}</span>
                   <span class="text-txt-muted">·</span>
                   <span class="text-accent">seq auto-incremented ${oldSeq} → ${oldSeq + 1}</span>
               </div>`;
-                showToast(`Loaded records for ${handle}`, 'success');
+                showToast(`Loaded records for ${keyname}`, 'success');
             } else {
                 status.classList.remove('hidden');
                 status.innerHTML = `<div class="flex items-center gap-2 font-mono text-[10px]">
                   <span class="w-[5px] h-[5px] rounded-full bg-txt-muted"></span>
                   <span class="text-txt-muted">No existing records for</span>
-                  <span class="text-accent font-semibold">${escHtml(handle)}</span>
+                  <span class="text-accent font-semibold">${escHtml(keyname)}</span>
                   <span class="text-txt-muted">- start fresh below</span>
               </div>`;
             }
@@ -481,7 +481,7 @@
               <span class="w-[5px] h-[5px] rounded-full bg-red-400"></span>
               <span class="text-red-400 font-semibold">${escHtml(e.message || 'Resolution failed')}</span>
           </div>`;
-            showToast(e.message || 'Failed to resolve handle', 'error');
+            showToast(e.message || 'Failed to resolve keyname', 'error');
         }
     }
 
@@ -859,7 +859,7 @@
                     </div>
                     <div class="space-y-1.5">
                         <div class="flex items-start gap-2">
-                            <span class="font-mono text-[9px] text-txt-muted shrink-0 mt-0.5 w-10">Handle</span>
+                            <span class="font-mono text-[9px] text-txt-muted shrink-0 mt-0.5 w-10">Keyname</span>
                             <span class="font-mono text-[11px] text-accent font-semibold break-all">${escHtml(certHandleName)}</span>
                         </div>
                         <div class="flex items-start gap-2">
@@ -954,17 +954,18 @@
     renderRecords();
     buildAddPanel();
 
-    // ── PREFILL FROM FAUCET (sessionStorage, keyed by handle) ──
+    // ── PREFILL FROM FAUCET (sessionStorage, keyed by keyname) ──
     (function checkFaucetHandoff() {
         const params = new URLSearchParams(window.location.search);
-        const handle = params.get('handle');
-        if (!handle) return;
+        // ?handle= is the pre-rename spelling; keep honouring links already out there
+        const keyname = params.get('keyname') || params.get('handle');
+        if (!keyname) return;
 
-        const key = 'editor:' + handle;
+        const key = 'editor:' + keyname;
         const raw = sessionStorage.getItem(key);
         if (!raw) {
-            // No stored data, just fill the handle input
-            $('handleInput').value = handle;
+            // No stored data, just fill the keyname input
+            $('handleInput').value = keyname;
             return;
         }
 
@@ -977,17 +978,17 @@
             const bytes = new Uint8Array(binary.length);
             for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
             certBytes = bytes.buffer;
-            certFileName = handle + '.spacecert';
-            certHandleName = handle;
+            certFileName = keyname + '.spacecert';
+            certHandleName = keyname;
             $('certDropZone').classList.add('hidden');
             $('certLoaded').classList.remove('hidden');
-            $('certHandle').textContent = handle;
+            $('certHandle').textContent = keyname;
             $('certFileName').textContent = certFileName;
             $('certSize').textContent = formatBytes(certBytes.byteLength);
         }
 
-        // Fill handle input
-        $('handleInput').value = handle;
+        // Fill keyname input
+        $('handleInput').value = keyname;
 
         // Fill private key and auto-open sign section
         if (data.secret) {

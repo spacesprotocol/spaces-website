@@ -15,7 +15,7 @@ For a high-level overview of the protocol design, read the [white paper](/paper)
 
 Spaces is a naming protocol on Bitcoin that uses UTXO-based auctions to allocate human-readable names. Each space is a Bitcoin UTXO carrying a name and a covenant that governs its lifecycle: auction, ownership, and renewal. The protocol operates entirely on-chain by interpreting transaction structure and specific signaling patterns, requiring no soft fork.
 
-Spaces also supports **nums** (numeric identifiers), which provide infrastructure for off-chain commitments, delegation, and subspace handles.
+Spaces also supports **nums** (numeric identifiers), which provide infrastructure for off-chain commitments, delegation, and subspace keynames.
 
 ### 1.1 Activation Heights
 
@@ -368,39 +368,39 @@ RootAnchor {
 
 ## 14. Subspaces
 
-Subspaces provide off-chain identity handles under a parent space, using the commitment and delegation infrastructure.
+Subspaces provide off-chain identity keynames under a parent space, using the commitment and delegation infrastructure.
 
-### 14.1 Handle Format
+### 14.1 Keyname Format
 
-Subspace handles follow an email-like format:
+Subspace keynames follow an email-like format:
 
 ```
 alice@bitcoin
 ```
 
-Where `bitcoin` is the parent space and `alice` is the subspace handle.
+Where `bitcoin` is the parent space and `alice` is the subspace keyname.
 
 ### 14.2 Certificates
 
-A certificate proves a handle's inclusion in a parent space's committed state:
+A certificate proves a keyname's inclusion in a parent space's committed state:
 
 - The parent space operator commits state roots on-chain via the commitment mechanism
-- Each state root corresponds to a merkle trie of handle-to-record mappings
+- Each state root corresponds to a merkle trie of keyname-to-record mappings
 - A certificate contains:
-    - The handle and its associated records
+    - The keyname and its associated records
     - A merkle inclusion proof against a committed state root
     - The chain proof linking the state root to the Bitcoin chain
 
 ### 14.3 State Transitions
 
 State transitions for subspaces are append-only:
-- New handles can be added
-- Existing handle records can be updated
-- Handles cannot be deleted (preserving liveness guarantees)
+- New keynames can be added
+- Existing keyname records can be updated
+- Keynames cannot be deleted (preserving liveness guarantees)
 
 ### 14.4 Verification
 
-To verify a subspace handle:
+To verify a subspace keyname:
 1. Verify the merkle proof against the committed `state_root`
 2. Verify the commitment exists on-chain via chain proof
 3. Verify the commitment is finalized (144+ blocks deep)

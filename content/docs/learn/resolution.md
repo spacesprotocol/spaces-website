@@ -7,18 +7,18 @@ template = "docs/page.html"
 
 # Resolution
 
-How handles are resolved through the certrelay network.
+How keynames are resolved through the certrelay network.
 
 ## Name Types
 
 ```
 @bitcoin              ← Top-level named space (auction, ~3500/year)
 #800-12-0             ← Numeric space (single UTXO binding, format: #<block>-<tx>-<vout>)
-alice@bitcoin         ← Sub-handle issued by @bitcoin
-bob#800-12-0          ← Sub-handle issued by #800-12-0
+alice@bitcoin         ← Sub-keyname issued by @bitcoin
+bob#800-12-0          ← Sub-keyname issued by #800-12-0
 ```
 
-**Named spaces** (`@bitcoin`) and **numeric spaces** (`#800-12-0`) are both first-class top-level identities. They can both issue sub-handles, hold records, and delegate authority.
+**Named spaces** (`@bitcoin`) and **numeric spaces** (`#800-12-0`) are both first-class top-level identities. They can both issue sub-keynames, hold records, and delegate authority.
 
 Numerics are created by making a UTXO binding on-chain. They don't need to be tied to a named space.
 
@@ -41,7 +41,7 @@ Names with one or two labels are already canonical. Dotted names (3+ labels) fla
 
 ## Aliases and Dotted Names
 
-A sub-handle can create a UTXO binding on-chain and receive its own numeric identity (alias). This lets it issue its own sub-handles.
+A sub-keyname can create a UTXO binding on-chain and receive its own numeric identity (alias). This lets it issue its own sub-keynames.
 
 ```
 alice@bitcoin creates a UTXO binding → gets alias #1000-12-1
@@ -150,7 +150,7 @@ Step 4: [] (done)
 
 ## Records (SIP-7)
 
-Handles can attach signed off-chain records:
+Keynames can attach signed off-chain records:
 
 ```
 RecordSet [
@@ -159,14 +159,14 @@ RecordSet [
   Addr { key: "nostr", value: ["npub1...", "wss://relay..."] }
   Txt  { key: "website", value: ["https://..."] }
   Sig  { canonical: "alice@bitcoin",              ← who signed
-         handle: "alice@bitcoin",                 ← human-readable name
+         keyname: "alice@bitcoin",                ← human-readable name
          flags: 0x01,                             ← SIG_PRIMARY_ZONE
          sig: <64 bytes> }                        ← BIP-340 Schnorr
 ]
 ```
 
 The **Sig** record is embedded in the RecordSet. The `flags` field controls reverse resolution:
-- `SIG_PRIMARY_ZONE (0x01)` - this handle claims its `num_id` should resolve back to this human-readable name
+- `SIG_PRIMARY_ZONE (0x01)` - this keyname claims its `num_id` should resolve back to this human-readable name
 
 ## Relay Selection
 
@@ -182,7 +182,7 @@ Client                    Relay A       Relay B       Relay C
   │  Rank by freshness:     │             │             │
   │    epoch_tip            │             │             │
   │    seq, delegate_seq    │             │             │
-  │    handle seqs          │             │             │
+  │    keyname seqs         │             │             │
   │    anchor_tip (tiebreak)│             │             │
   │                         │             │             │
   │  GET /query (freshest) ─>             │             │
@@ -211,7 +211,7 @@ All anchor pools are merged into a single Veritas instance. The badge checks whi
 
 ### By Numeric ID
 
-If a handle sets `SIG_PRIMARY_ZONE`, relays index `num_id → handle`:
+If a keyname sets `SIG_PRIMARY_ZONE`, relays index `num_id → keyname`:
 
 ```
 fabric.resolve_by_id("num1qx8dt...")
@@ -251,7 +251,7 @@ If the relay's epoch matches the hint, it omits the ZK receipt - the client veri
 3. Sign + broadcast   fabric.publish(cert, records, secret_key, primary=true)
 ```
 
-Setting `primary=true` enables reverse resolution for this handle's numeric ID.
+Setting `primary=true` enables reverse resolution for this keyname's numeric ID.
 
 Internally, `publish` builds a message, fetches a chain proof from a relay, signs each unsigned record set, and broadcasts to multiple relays for gossip propagation.
 

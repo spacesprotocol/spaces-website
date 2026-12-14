@@ -18,7 +18,7 @@ function switchCodeTab(lang) {
     activeBtn.classList.add('tab-active');
 }
 
-// Handle animation
+// Keyname animation
 const prefixElement = document.getElementById("handle-prefix");
 const suffixElement = document.getElementById("handle-suffix");
 const rootElement = document.getElementById("merkle-root");

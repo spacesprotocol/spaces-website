@@ -343,8 +343,8 @@ An entity responsible for administering a Space is known as the 'Operator'. Oper
 
 Subspace owners hold a Certificate — a cryptographic proof of ownership that functions entirely off-chain. Once issued, a certificate is valid indefinitely without requiring renewal or any on-chain interaction. A certificate must include:
 
-- An inclusion proof demonstrating the handle exists in the committed Merkle tree.
-- A non-existence proof showing the handle was not present in any previous commitment, preventing double-issuance.
+- An inclusion proof demonstrating the keyname exists in the committed Merkle tree.
+- A non-existence proof showing the keyname was not present in any previous commitment, preventing double-issuance.
 
 Non-existence can be proved via explicit exclusion proofs against each prior commitment. While correct, these proofs grow in size with each new commitment, becoming increasingly verbose over time. To keep certificates compact, recursive zk-SNARK or STARK proofs can compress the full chain of non-existence checks into a single succinct proof — essentially validating a rolling hash across all commitments without double-spends. Both approaches are valid; certificate verifiers can be implemented to support either proof type independently of the core client.
 
@@ -352,7 +352,7 @@ Non-existence can be proved via explicit exclusion proofs against each prior com
 
 The majority of subspace users should rely entirely on off-chain certificates without ever needing any on-chain interaction. UTXO binding is reserved for cases requiring interactive functionality such as key rotation or atomic swaps.
 
-A UTXO binding is created by constructing a transaction that spends to the subspace's unique script_pubkey. Because each subspace is bound to a distinct script_pubkey, no additional metadata or explicit handle name is needed on-chain — the UTXO itself is the binding. Multiple subspaces can be bound in a single transaction to reduce on-chain costs.
+A UTXO binding is created by constructing a transaction that spends to the subspace's unique script_pubkey. Because each subspace is bound to a distinct script_pubkey, no additional metadata or explicit keyname name is needed on-chain — the UTXO itself is the binding. Multiple subspaces can be bound in a single transaction to reduce on-chain costs.
 
 <figure class="rfc-fig">
 <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="max-width:560px; width:100%; height:auto; border:none; background:none; filter:none; padding:0;">
@@ -389,7 +389,7 @@ A UTXO binding is created by constructing a transaction that spends to the subsp
 </svg>
 </figure>
 
-Creating a UTXO binding nullifies the off-chain certificate and initiates an on-chain lifecycle for the subspace. The original certificate remains necessary as the genesis proof and must be referenced off-chain to establish the link between the handle name and the on-chain UTXO.
+Creating a UTXO binding nullifies the off-chain certificate and initiates an on-chain lifecycle for the subspace. The original certificate remains necessary as the genesis proof and must be referenced off-chain to establish the link between the keyname name and the on-chain UTXO.
 
 <h2 id="loss-of-liveness">Loss of Liveness</h2>
 

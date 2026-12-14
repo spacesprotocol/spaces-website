@@ -135,7 +135,7 @@
     <!-- Header -->
     <div class="pl-10 pr-10 pt-5 pb-12">
         <h1 class="text-[1.6rem] font-bold text-txt-primary tracking-[-0.015em] mb-2">Fabric</h1>
-        <p class="doc-p mb-4 max-w-[600px]">Fabric enables stateless handle resolution & verification through the HTTP-based certrelay network in any environment, including the browser. Resolution is permissionless against a specified <button data-trust-popover class="text-accent hover:text-accent-strong transition-colors cursor-pointer">trust anchor</button>.</p>
+        <p class="doc-p mb-4 max-w-[600px]">Fabric enables stateless keyname resolution & verification through the HTTP-based certrelay network in any environment, including the browser. Resolution is permissionless against a specified <button data-trust-popover class="text-accent hover:text-accent-strong transition-colors cursor-pointer">trust anchor</button>.</p>
         <a href="/docs/developers/playground/" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-accent hover:text-accent-strong transition-colors mb-6">
             <iconify-icon icon="solar:code-linear" class="text-sm"></iconify-icon>
             Open playground
@@ -216,9 +216,9 @@
                 <div class="mb-16" id="resolve">
                     <div class="flex items-center gap-2.5 mb-3">
                         <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0"><span class="font-mono text-[11px] font-bold text-accent-fg">2</span></div>
-                        <h3 class="text-[16px] font-bold text-txt-primary">Resolve a handle</h3>
+                        <h3 class="text-[16px] font-bold text-txt-primary">Resolve a keyname</h3>
                     </div>
-                    <p class="doc-p mb-5">Resolve a handle to get its records.</p>
+                    <p class="doc-p mb-5">Resolve a keyname to get its records.</p>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
                             <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em] lang-label">Rust</span>
@@ -248,7 +248,7 @@
                         <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0"><span class="font-mono text-[11px] font-bold text-accent-fg">3</span></div>
                         <h3 class="text-[16px] font-bold text-txt-primary">Read records</h3>
                     </div>
-                    <p class="doc-p mb-5">Unpack and read records from a resolved handle.</p>
+                    <p class="doc-p mb-5">Unpack and read records from a resolved keyname.</p>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
                             <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em] lang-label">Rust</span>
@@ -279,7 +279,7 @@
                         <h2 class="text-xl font-bold text-txt-primary tracking-tight">Trust &amp; Verification</h2>
                     </div>
                     <p class="doc-p mb-4">Fabric tracks three trust pools: <strong>trusted</strong>, <strong>semi-trusted</strong>, and <strong>observed</strong>. The <strong>observed</strong> id is the latest state seen from peers - it's used for best-effort resolution but isn't trusted on its own. Without any pinned trust, <code>badge()</code> returns <code>Unverified</code>.</p>
-                    <p class="doc-p mb-4">The <strong>trusted</strong> id is pinned by scanning a QR code directly from a local trust source e.g. Veritas menubar app. Handles verified against a locally verified trust id report as "Orange" (if their certificate is final). The <strong>semi-trusted</strong> id comes from a less authoritative source e.g. user scans trust id from an explorer over HTTPS - it won't produce <code>Orange</code> state, but results won't show as <code>Unverified</code> either.</p>
+                    <p class="doc-p mb-4">The <strong>trusted</strong> id is pinned by scanning a QR code directly from a local trust source e.g. Veritas menubar app. Keynames verified against a locally verified trust id report as "Orange" (if their certificate is final). The <strong>semi-trusted</strong> id comes from a less authoritative source e.g. user scans trust id from an explorer over HTTPS - it won't produce <code>Orange</code> state, but results won't show as <code>Unverified</code> either.</p>
                     <p class="doc-p mb-5">See the <a href="/docs/developers/guidelines/">Design Guidelines</a> for how to display badges in your UI.</p>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
@@ -318,7 +318,7 @@
                         <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0"><span class="font-mono text-[11px] font-bold text-accent-fg">1</span></div>
                         <h3 class="text-[16px] font-bold text-txt-primary">Pack records</h3>
                     </div>
-                    <p class="doc-p mb-5">Create a record set with the data you want to publish for your handle.</p>
+                    <p class="doc-p mb-5">Create a record set with the data you want to publish for your keyname.</p>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
                             <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em] lang-label">Rust</span>
@@ -378,7 +378,7 @@
                         <div class="w-7 h-7 rounded-lg bg-accent-dim border border-accent/15 flex items-center justify-center"><iconify-icon icon="solar:magnifer-linear" class="text-accent text-xs"></iconify-icon></div>
                         <h2 class="text-xl font-bold text-txt-primary tracking-tight">Reverse Resolution</h2>
                     </div>
-                    <p class="doc-p">Look up handles from addresses or numeric identifiers.</p>
+                    <p class="doc-p">Look up keynames from addresses or numeric identifiers.</p>
                 </div>
 
                 <!-- ═══ STEP 1: SEARCH ADDRESSES ═══ -->
@@ -390,7 +390,7 @@
                     <p class="doc-p mb-5">Relays index the mapping of all ADDR records, for example to find names associated with an npub:</p>
                     <div class="mb-5 px-4 py-3 rounded-lg border border-accent/15 bg-accent/[0.04] flex gap-3">
                         <iconify-icon icon="solar:info-circle-linear" class="text-accent shrink-0" style="font-size:20px;margin-top:2px"></iconify-icon>
-                        <p class="text-[14px] text-txt-secondary leading-relaxed">An ADDR record is a one-way statement. For example, if Alice adds her Nostr npub (like <code class="font-mono text-[12px] bg-white/[0.04] border border-border-subtle px-1 rounded">npub1abc...xyz</code>) to her handle, she's saying "this is my Nostr identity." But it's on the application layer to verify that she actually controls the npub. Search-addrs simply indexes the mappings found in record sets and returns zones containing the matching ADDR record.</p>
+                        <p class="text-[14px] text-txt-secondary leading-relaxed">An ADDR record is a one-way statement. For example, if Alice adds her Nostr npub (like <code class="font-mono text-[12px] bg-white/[0.04] border border-border-subtle px-1 rounded">npub1abc...xyz</code>) to her keyname, she's saying "this is my Nostr identity." But it's on the application layer to verify that she actually controls the npub. Search-addrs simply indexes the mappings found in record sets and returns zones containing the matching ADDR record.</p>
                     </div>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
@@ -421,7 +421,7 @@
                         <div class="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0"><span class="font-mono text-[11px] font-bold text-accent-fg">2</span></div>
                         <h3 class="text-[16px] font-bold text-txt-primary">Resolve by id</h3>
                     </div>
-                    <p class="doc-p mb-5">Handles have a numeric identifier, if you have the id, you could resolve back the handle name:</p>
+                    <p class="doc-p mb-5">Keynames have a numeric identifier, if you have the id, you could resolve back the keyname name:</p>
                     <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                         <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
                             <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em] lang-label">Rust</span>
@@ -451,7 +451,7 @@
 
                     <!-- Resolve multiple -->
                     <div class="mb-10" id="resolve-all">
-                        <h3 class="text-[15px] font-bold text-txt-primary mb-3">Resolve multiple handles</h3>
+                        <h3 class="text-[15px] font-bold text-txt-primary mb-3">Resolve multiple keynames</h3>
                         <p class="doc-p mb-4">Batch resolution returns a <code>ResolvedBatch</code> with shared roots. Use <code>badge_for()</code> to get the badge for each zone in the batch.</p>
                         <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                             <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
@@ -479,7 +479,7 @@
                     <!-- MessageBuilder -->
                     <div class="mb-10" id="builder">
                         <h3 class="text-[15px] font-bold text-txt-primary mb-3">MessageBuilder (advanced)</h3>
-                        <p class="doc-p mb-4">For batching multiple handles into a single message, or when you need access to the raw message bytes before broadcasting.</p>
+                        <p class="doc-p mb-4">For batching multiple keynames into a single message, or when you need access to the raw message bytes before broadcasting.</p>
                         <div class="code-wrap relative bg-surface border border-border rounded-lg overflow-hidden">
                             <div class="flex items-center justify-between border-b border-border-subtle px-4 py-2">
                                 <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em] lang-label">Rust</span>
@@ -707,7 +707,7 @@ veritas = f.veritas</pre>
                 dot.className = 'w-[5px] h-[5px] rounded-full bg-txt-muted';
                 label.textContent = 'No records';
                 label.className = 'font-mono text-[10px] uppercase font-semibold text-txt-muted tracking-[0.06em]';
-                body.innerHTML = '<div class="font-mono text-[12px] text-txt-muted">Handle exists but has no records set</div>';
+                body.innerHTML = '<div class="font-mono text-[12px] text-txt-muted">Keyname exists but has no records set</div>';
             } else {
                 dot.className = 'w-[5px] h-[5px] rounded-full bg-txt-muted';
                 label.textContent = 'Not found';

@@ -76,10 +76,10 @@ const resolved = await fabric.resolve("alice@bitcoin");
 
 if (resolved) {
   const json = resolved.toJson();
-  console.log("Handle:", json.handle);
+  console.log("Keyname:", json.keyname);
   console.log("Records:", JSON.stringify(json.records, null, 2));
 } else {
-  console.log("Handle not found");
+  console.log("Keyname not found");
 }
 `,
         records: `import { Fabric } from "@spacesprotocol/fabric-web";
@@ -102,7 +102,7 @@ import "@spacesprotocol/fabric-web/signing";
 import { readFileSync } from "fs";
 
 // Load your certificate and secret key
-// const cert = readFileSync("./your-handle.spacecert");
+// const cert = readFileSync("./your-keyname.spacecert");
 // const secretKey = "your-64-char-hex-secret-key";
 
 const records = [
@@ -120,12 +120,12 @@ console.log('  await fabric.publish({ cert, records: recordSet, secretKey })');
 
 const fabric = new Fabric();
 
-// Search for handles that have a specific address record
+// Search for keynames that have a specific address record
 const results = await fabric.searchAddr("nostr", "npub1...");
-console.log("Found", results.length, "handles");
+console.log("Found", results.length, "keynames");
 
 for (const result of results) {
-  console.log("-", result.handle);
+  console.log("-", result.keyname);
 }
 `,
     };

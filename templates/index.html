@@ -50,7 +50,7 @@
         pointer-events:none;
     }
 
-    /* ── Handle glow ── */
+    /* ── Keyname glow ── */
     .handle-glow {
         position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
         width:320px; height:120px;
@@ -149,7 +149,7 @@
 
             <!-- Tight centered header -->
             <div class="max-w-3xl mx-auto text-center mb-12">
-                <a href="/blog/handles-on-mainnet/" class="fade-up fd1 group inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface/50 hover:border-accent/40 hover:bg-accent-dim transition-colors mb-6">
+                <a href="/blog/keynames-on-mainnet/" class="fade-up fd1 group inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface/50 hover:border-accent/40 hover:bg-accent-dim transition-colors mb-6">
                     <span class="w-1.5 h-1.5 rounded-full bg-sp-green shadow-[0_0_6px_#3fbc8b]" style="animation:pulse-dot 2.5s ease infinite"></span>
                     <span class="font-mono text-[11px] text-txt-secondary font-medium tracking-[0.1em] uppercase group-hover:text-txt-primary transition-colors">Live on mainnet</span>
                     <iconify-icon icon="solar:arrow-right-linear" class="text-txt-muted text-xs group-hover:text-accent group-hover:translate-x-0.5 transition-all"></iconify-icon>
@@ -167,7 +167,7 @@
                 <div class="fade-up fd4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3.5 mb-14 max-w-[320px] sm:max-w-none mx-auto">
                     <button type="button" data-handle-picker data-kbd="g" class="btn btn-primary w-full sm:w-fit">
                         <iconify-icon icon="ph:magic-wand" class="text-[16px]"></iconify-icon>
-                        Get a handle
+                        Get a keyname
                         <kbd class="btn-kbd on-accent">G</kbd>
                     </button>
                     <a href="/docs/use/trust-anchor/" data-kbd="i" class="btn btn-secondary w-full sm:w-fit">
@@ -201,9 +201,9 @@
                 </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-[1fr,1.3fr] divide-y md:divide-y-0 md:divide-x divide-border-subtle">
-                        <!-- Left: Handle identity -->
+                        <!-- Left: Keyname identity -->
                         <div class="p-6">
-                            <div class="font-mono text-[9px] uppercase font-semibold text-txt-muted tracking-[0.08em] mb-4">Sovereign handle</div>
+                            <div class="font-mono text-[9px] uppercase font-semibold text-txt-muted tracking-[0.08em] mb-4">Sovereign keyname</div>
 
                             <div class="relative mb-4">
                                 <div class="handle-glow"></div>
@@ -239,7 +239,7 @@
                         <!-- Right: Query demo -->
                         <div class="p-6">
                             <div class="flex items-center gap-2 mb-3 px-0.5">
-                                <span class="font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-txt-muted">Resolve a handle</span>
+                                <span class="font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-txt-muted">Resolve a keyname</span>
                             </div>
                             <div class="relative flex items-center bg-base border border-border rounded-lg p-1.5 mb-4 focus-within:border-accent/50 transition-colors">
                                 <div class="pl-3 text-txt-muted">
@@ -266,7 +266,7 @@
                                 <div class="p-4 min-h-[140px] max-h-[320px] overflow-y-auto no-scrollbar" id="resultBody">
                                     <div class="flex items-center justify-center h-full min-h-[108px]">
                                         <div class="text-center">
-                                            <div class="font-mono text-[11px] text-txt-muted mb-1">Enter a handle to resolve</div>
+                                            <div class="font-mono text-[11px] text-txt-muted mb-1">Enter a keyname to resolve</div>
                                             <div class="font-mono text-[10px] text-txt-muted/60">e.g. alice@bitcoin, satoshi@bitcoin</div>
                                         </div>
                                     </div>
@@ -500,13 +500,13 @@
                 <div class="flex flex-col items-center gap-2">
                     <div class="w-px h-12 bg-gradient-to-b from-accent/30 to-sp-green/30"></div>
                     <div class="px-3 py-1.5 rounded-full border border-border bg-surface/80 backdrop-blur flex items-center justify-center">
-                        <span class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.08em] leading-none">Space acquired → Issue handles</span>
+                        <span class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.08em] leading-none">Space acquired → Issue keynames</span>
                     </div>
                     <div class="w-px h-12 bg-gradient-to-b from-sp-green/30 to-border/30"></div>
                 </div>
             </div>
 
-            <!-- ═══ STAGE 2: HANDLE ISSUANCE ═══ -->
+            <!-- ═══ STAGE 2: KEYNAME ISSUANCE ═══ -->
             <div class="reveal mb-8">
                 <div class="flex items-center justify-center mb-10">
                     <div class="flex items-center gap-4">
@@ -527,7 +527,7 @@
                             <div class="flex items-center justify-end gap-4 mb-2 px-1">
                                 <div class="flex items-center gap-1.5">
                                     <span class="font-mono text-[12px] font-bold text-txt-primary stat-num" id="sH">0</span>
-                                    <span class="font-mono text-[9px] text-txt-muted uppercase">handles</span>
+                                    <span class="font-mono text-[9px] text-txt-muted uppercase">keynames</span>
                                 </div>
                                 <div class="w-px h-3 bg-border"></div>
                                 <div class="flex items-center gap-1.5">
@@ -623,10 +623,10 @@
                     <div class="order-2 lg:order-1">
                         <div class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-sp-green mb-3">Stage 2</div>
                         <h3 class="text-2xl md:text-[1.75rem] font-serif text-txt-primary tracking-tight mb-4 leading-snug">
-                            Batch handle issuance
+                            Batch keyname issuance
                         </h3>
                         <p class="text-[15px] text-txt-secondary leading-relaxed mb-5">
-                            Space owners issue handles in batches using <span class="text-txt-primary font-mono text-[14px] bg-raised px-1.5 py-0.5 rounded border border-border">subs</span>. Millions of handles are organized into a Merkle tree and committed with a single 32-byte root hash.
+                            Space owners issue keynames in batches using <span class="text-txt-primary font-mono text-[14px] bg-raised px-1.5 py-0.5 rounded border border-border">subs</span>. Millions of keynames are organized into a Merkle tree and committed with a single 32-byte root hash.
                         </p>
 
                         <div class="space-y-3 mb-6">
@@ -645,7 +645,7 @@
                                 </div>
                                 <div>
                                     <div class="font-mono text-[12px] font-semibold text-txt-primary mb-0.5">Irrevocable certificates</div>
-                                    <div class="text-xs text-txt-muted leading-relaxed">Each handle gets a Merkle inclusion proof linking to an on-chain root - verifiable, uncensorable, permanent.</div>
+                                    <div class="text-xs text-txt-muted leading-relaxed">Each keyname gets a Merkle inclusion proof linking to an on-chain root - verifiable, uncensorable, permanent.</div>
                                 </div>
                             </div>
                         </div>
@@ -661,7 +661,7 @@
                             </div>
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-mono text-[10px] text-txt-muted">Handle</span>
+                                    <span class="font-mono text-[10px] text-txt-muted">Keyname</span>
                                     <span class="font-mono text-[11px] font-bold text-txt-primary">alice<span class="text-txt-muted">@</span><span class="text-sp-green">bitcoin</span></span>
                                 </div>
                                 <div class="flex items-center justify-between">
@@ -691,7 +691,7 @@
                 <div class="flex flex-col items-center gap-2">
                     <div class="w-px h-12 bg-gradient-to-b from-sp-green/30 to-sp-blue/30"></div>
                     <div class="px-3 py-1.5 rounded-full border border-border bg-surface/80 backdrop-blur flex items-center justify-center">
-                        <span class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.08em] leading-none">Handles issued → Relay &amp; resolve</span>
+                        <span class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.08em] leading-none">Keynames issued → Relay &amp; resolve</span>
                     </div>
                     <div class="w-px h-12 bg-gradient-to-b from-sp-blue/30 to-border/30"></div>
                 </div>
@@ -720,7 +720,7 @@
                             Off-chain relay network
                         </h3>
                         <p class="text-[15px] text-txt-secondary leading-relaxed mb-5">
-                            Users publish records & certificates to <span class="text-txt-primary font-mono text-[14px] bg-raised px-1.5 py-0.5 rounded border border-border">Certrelay</span> - an HTTP based browser-resolvable network. Apps resolve handles with zero on-chain footprint, verified against the Bitcoin-anchored state root.
+                            Users publish records & certificates to <span class="text-txt-primary font-mono text-[14px] bg-raised px-1.5 py-0.5 rounded border border-border">Certrelay</span> - an HTTP based browser-resolvable network. Apps resolve keynames with zero on-chain footprint, verified against the Bitcoin-anchored state root.
                         </p>
 
                         <div class="space-y-3 mb-6">
@@ -994,7 +994,7 @@
                         <img src="{{ get_url(path='images/nacho-icon.png') }}" alt="Nacho app icon" width="32" height="32" class="w-full h-full object-cover">
                     </div>
                     <h3 class="text-[14px] font-semibold text-txt-primary mb-1.5 leading-snug group-hover:text-accent transition-colors font-mono">Nacho</h3>
-                    <p class="text-[11px] text-txt-muted leading-relaxed mb-3">Handles on iOS and Android. Verified on device.</p>
+                    <p class="text-[11px] text-txt-muted leading-relaxed mb-3">Keynames on iOS and Android. Verified on device.</p>
                     <span class="inline-flex items-center gap-1 font-mono text-[10px] text-accent group-hover:text-accent-strong transition-colors">Get the app <iconify-icon icon="solar:arrow-right-up-linear" class="text-[10px]"></iconify-icon></span>
                 </a>
 
@@ -1023,7 +1023,7 @@
             <div class="flex flex-col md:flex-row items-center justify-center gap-3.5">
                 <button type="button" data-handle-picker data-kbd="g" class="btn btn-primary w-full md:w-fit">
                     <iconify-icon icon="ph:at-bold" class="text-[16px]"></iconify-icon>
-                    Get a handle
+                    Get a keyname
                     <kbd class="btn-kbd on-accent">G</kbd>
                 </button>
                 <a href="/docs/use/trust-anchor/" data-kbd="i" class="btn btn-secondary w-full md:w-fit">
@@ -1166,7 +1166,7 @@
                 if (resolved) {
                     lastResolved = { records: {}, raw: resolved };
                     $('resultTabs').classList.remove('hidden');
-                    resultBody.innerHTML = `<div class="w-full result-enter text-center py-4"><div class="font-mono text-[12px] text-txt-muted mb-1">No records for <span class="text-accent">${q}</span></div><div class="font-mono text-[10px] text-txt-muted/60 mt-1">Handle exists but has no records set</div></div>`;
+                    resultBody.innerHTML = `<div class="w-full result-enter text-center py-4"><div class="font-mono text-[12px] text-txt-muted mb-1">No records for <span class="text-accent">${q}</span></div><div class="font-mono text-[10px] text-txt-muted/60 mt-1">Keyname exists but has no records set</div></div>`;
                 } else {
                     resultBody.innerHTML = `<div class="w-full result-enter text-center py-4"><div class="font-mono text-[12px] text-txt-muted mb-1">Not found: <span class="text-accent">${q}</span></div><div class="font-mono text-[10px] text-txt-muted/60 mt-1">Try alice@bitcoin or satoshi@bitcoin</div></div>`;
                 }
@@ -1195,7 +1195,7 @@
     // Highlight code blocks on load
     document.querySelectorAll('pre[id^="code-"] code').forEach(el => hljs.highlightElement(el));
 
-    // ── HANDLE ANIMATION ──
+    // ── KEYNAME ANIMATION ──
     const prefixEl=$("handle-prefix"), suffixEl=$("handle-suffix"), rootEl=$("merkle-root");
     const protocolData=[
         {suffix:"@bitcoin",root:"0xe3b0...985a",prefixes:["alice","bob","satoshi","builder","miner"]},
@@ -1299,7 +1299,7 @@
         e.innerHTML=`<span class="t">${t}</span><span class="m">${msg}</span>`;
         logE.prepend(e);while(logE.children.length>8)logE.lastChild.remove();
     }
-    if(fv){fLog('factory online');fLog('awaiting handles…');setInterval(spawn,1050);setTimeout(spawn,120);setTimeout(spawn,450);}
+    if(fv){fLog('factory online');fLog('awaiting keynames…');setInterval(spawn,1050);setTimeout(spawn,120);setTimeout(spawn,450);}
 
     // ── RELAY ──
     let peerVal=0;

@@ -8,7 +8,7 @@ aliases = ["/docs/use/veritas/"]
 
 # Trust anchor
 
-A trust anchor is what lets your apps verify handles against Bitcoin itself instead of trusting a server. It's a single id, the **Trust ID**, that you scan or paste once.
+A trust anchor is what lets your apps verify keynames against Bitcoin itself instead of trusting a server. It's a single id, the **Trust ID**, that you scan or paste once.
 
 The easiest way to get one is the **Veritas** desktop app on macOS. If you're on another platform, or already run a Bitcoin node, `space-cli trust` computes the same id.
 

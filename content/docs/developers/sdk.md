@@ -1,6 +1,6 @@
 +++
 title = "Fabric"
-description = "Resolve handles, publish records, and integrate sovereign naming into your app"
+description = "Resolve keynames, publish records, and integrate sovereign naming into your app"
 weight = 10
 template = "docs/sdk.html"
 
