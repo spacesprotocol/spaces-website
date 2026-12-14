@@ -1,5 +1,5 @@
 +++
-title = "Handle issuance"
+title = "Keyname issuance"
 description = "Subspace issuance and certificate generation"
 weight = 15
 template = "docs/readme-page.html"

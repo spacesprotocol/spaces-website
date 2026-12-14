@@ -37,7 +37,7 @@
             transform: scale(.92) rotate(90deg);
         }
 
-        /* Handle preview glow */
+        /* Keyname preview glow */
         .handle-glow {
             position: absolute;
             inset: -1px;
@@ -118,14 +118,14 @@
                 <div>
                 <div class="fade-up fd1 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface/50 mb-5">
                     <span class="w-1.5 h-1.5 rounded-full bg-sp-green shadow-[0_0_6px_#3fbc8b]" style="animation:pulse-dot 2.5s ease infinite"></span>
-                    <span class="font-mono text-[11px] text-txt-secondary font-medium tracking-[0.1em] uppercase">Free handles</span>
+                    <span class="font-mono text-[11px] text-txt-secondary font-medium tracking-[0.1em] uppercase">Free keynames</span>
                 </div>
 
                 <h1 class="fade-up fd2 text-[2rem] md:text-[2.8rem] font-serif text-txt-primary tracking-[-0.02em] mb-4 leading-[1.1]">
-                    Handle faucet
+                    Keyname faucet
                 </h1>
                     <p class="fade-up fd3 text-[15px] text-txt-secondary max-w-md mx-auto leading-relaxed mb-3">
-                        Grab a free handle to start experimenting with spaces. The whole faucet? 100M handles in just 32 bytes on chain.
+                        Grab a free keyname to start experimenting with spaces. The whole faucet? 100M keynames in just 32 bytes on chain.
                     </p>
             </div>
                 <div class="fade-up fd5 flex items-center justify-center gap-8 md:gap-12 ">
@@ -133,7 +133,7 @@
                     <div class="flex flex-col items-center gap-1">
                         <div class="font-mono text-[36px] md:text-[48px] font-serif font-medium tracking-[-0.02em] text-txt-primary leading-none">100M</div>
                         <div class="font-mono text-[10px] text-txt-muted tracking-[0.06em] uppercase">                     <iconify-icon icon="solar:infinity-linear" class="text-txt-secondary text-xs"></iconify-icon>
-                            handles issued</div>
+                            keynames issued</div>
                     </div>
 
 
@@ -155,7 +155,7 @@
 
         <div class="max-w-[680px] mx-auto px-6 md:px-8 mt-24">
 
-            <!-- Handle picker -->
+            <!-- Keyname picker -->
             <div class="fade-up fd4 mb-6">
                 <div class="bg-surface border border-border rounded-lg overflow-hidden shadow-pop">
 
@@ -163,7 +163,7 @@
                     <div class="flex items-center justify-between border-b border-border-subtle px-5 py-2.5">
                         <div class="flex items-center gap-2">
                             <iconify-icon icon="solar:magic-stick-3-linear" class="text-accent text-sm"></iconify-icon>
-                            <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em]">Handle Picker</span>
+                            <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em]">Keyname Picker</span>
                         </div>
                         <button onclick="randomize()" class="dice-btn flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border text-txt-muted hover:text-accent transition-all" title="Shuffle">
                             <iconify-icon icon="solar:refresh-linear" class="text-sm"></iconify-icon>
@@ -171,12 +171,12 @@
                         </button>
                     </div>
 
-                    <!-- Handle display -->
+                    <!-- Keyname display -->
                     <div class="px-6 py-5">
                         <div class="handle-card relative rounded-lg border border-border bg-base p-4 transition-all" id="handleCard">
                             <div class="handle-glow"></div>
                             <div class="relative">
-                                <div class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.06em] mb-2">Your handle</div>
+                                <div class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.06em] mb-2">Your keyname</div>
                                 <div class="font-mono text-[18px] md:text-[22px] font-bold tracking-tight leading-tight break-all" id="handlePreview">
                                     <span class="text-accent" id="previewWords">shuffling...</span><span class="text-txt-muted">.genesis</span><span class="text-txt-muted/40">@key</span>
                                 </div>
@@ -195,7 +195,7 @@
                         <div id="claimButtons">
                             <button id="claimBtn" onclick="claimHandle()" disabled class="claim-btn btn btn-primary w-full disabled:cursor-not-allowed">
                                 <iconify-icon icon="solar:pen-new-round-linear" class="text-sm"></iconify-icon>
-                                Claim handle
+                                Claim keyname
                             </button>
                         </div>
 
@@ -205,13 +205,13 @@
                                 <div class="flex items-start gap-2.5 mb-4 pb-3.5 border-b border-sp-green/10">
                                     <iconify-icon icon="solar:check-circle-linear" class="text-sp-green text-sm mt-0.5 shrink-0"></iconify-icon>
                                     <div>
-                                        <div class="font-mono text-[11px] font-semibold text-sp-green mb-0.5">Handle claimed!</div>
+                                        <div class="font-mono text-[11px] font-semibold text-sp-green mb-0.5">Keyname claimed!</div>
                                         <div class="text-[11px] text-txt-muted leading-relaxed">Download your certificate and set up records in the editor.</div>
                                     </div>
                                 </div>
 
                                 <div class="mb-3">
-                                    <div class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.06em] mb-1">Handle</div>
+                                    <div class="font-mono text-[9px] text-txt-muted uppercase tracking-[0.06em] mb-1">Keyname</div>
                                     <div class="flex items-center justify-between bg-base border border-border rounded-md px-3 py-2">
                                         <span id="claimedHandle" class="font-mono text-[14px] font-bold text-accent break-all">—</span>
                                         <button onclick="copyField('claimedHandle')" class="copy-btn shrink-0 ml-2 p-1 rounded hover:bg-raised transition-colors" title="Copy">
@@ -223,7 +223,7 @@
                                 <div id="secretReveal" class="hidden mb-3">
                                     <div class="flex items-start gap-2.5 mb-2 p-2.5 rounded-md bg-red-500/[0.05] border border-red-500/15">
                                         <iconify-icon icon="solar:danger-triangle-linear" class="text-red-400 text-xs mt-0.5 shrink-0"></iconify-icon>
-                                        <div class="text-[10px] text-txt-muted leading-relaxed">Save this secret to manage your handle from the record editor.</div>
+                                        <div class="text-[10px] text-txt-muted leading-relaxed">Save this secret to manage your keyname from the record editor.</div>
                                     </div>
                                     <div class="flex items-center gap-1.5 mb-1">
                                         <div class="font-mono text-[9px] text-red-400 uppercase tracking-[0.06em] font-semibold">Secret</div>
@@ -253,12 +253,12 @@
                 </div>
             </div>
 
-            <!-- Your handles (populated from localStorage) -->
+            <!-- Your keynames (populated from localStorage) -->
             <div id="yourHandles" class="hidden mb-6">
                 <div class="bg-surface border border-border rounded-lg overflow-hidden">
                     <div class="flex items-center gap-2 border-b border-border-subtle px-5 py-2.5">
                         <iconify-icon icon="solar:wallet-linear" class="text-accent text-sm"></iconify-icon>
-                        <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em]">Your handles</span>
+                        <span class="font-mono text-[10px] text-txt-muted font-semibold uppercase tracking-[0.06em]">Your keynames</span>
                     </div>
                     <div id="yourHandlesList" class="divide-y divide-border-subtle"></div>
                 </div>
@@ -268,7 +268,7 @@
             <div class="fade-up fd6 space-y-4">
                 <!-- How it works -->
                 <p>
-                    Note: faucet handles are intended for experimentation. Normally, when you register a sovereign handle through an operator, you hand over only your public key and they include it in the batch. The faucet pre-generates the key pairs itself and bundles them into a batch, so you can claim a handle that's already issued. The secret key is deleted from the faucet when you claim, but you can also rotate your key after.
+                    Note: faucet keynames are intended for experimentation. Normally, when you register a sovereign keyname through an operator, you hand over only your public key and they include it in the batch. The faucet pre-generates the key pairs itself and bundles them into a batch, so you can claim a keyname that's already issued. The secret key is deleted from the faucet when you claim, but you can also rotate your key after.
 
 
                 </p>
@@ -283,8 +283,8 @@
                                 <span class="font-mono text-[10px] font-bold text-accent">1</span>
                             </div>
                             <div>
-                                <div class="font-mono text-[11px] font-semibold text-txt-primary mb-0.5">Shuffle to pick a handle</div>
-                                <div class="text-[11px] text-txt-muted leading-relaxed">Handles are built from the BIP-39 wordlist. These are the same 2,048 words used to generate Bitcoin seed phrases.</div>
+                                <div class="font-mono text-[11px] font-semibold text-txt-primary mb-0.5">Shuffle to pick a keyname</div>
+                                <div class="text-[11px] text-txt-muted leading-relaxed">Keynames are built from the BIP-39 wordlist. These are the same 2,048 words used to generate Bitcoin seed phrases.</div>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
@@ -293,7 +293,7 @@
                             </div>
                             <div>
                                 <div class="font-mono text-[11px] font-semibold text-txt-primary mb-0.5">Pre-generated keypairs</div>
-                                <div class="text-[11px] text-txt-muted leading-relaxed">Every handle is pre-assigned a Bitcoin keypair. The public keys (SPKs) are included in the Merkle tree <em>before</em> the batch is committed - that's how the entire 100M names fit in 32 bytes.</div>
+                                <div class="text-[11px] text-txt-muted leading-relaxed">Every keyname is pre-assigned a Bitcoin keypair. The public keys (SPKs) are included in the Merkle tree <em>before</em> the batch is committed - that's how the entire 100M names fit in 32 bytes.</div>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
@@ -302,7 +302,7 @@
                             </div>
                             <div>
                                 <div class="font-mono text-[11px] font-semibold text-txt-primary mb-0.5">Claim = receive private key</div>
-                                <div class="text-[11px] text-txt-muted leading-relaxed">When you claim, we hand you the private key and delete it from our server. You now have sole ownership - no one else can control your handle.</div>
+                                <div class="text-[11px] text-txt-muted leading-relaxed">When you claim, we hand you the private key and delete it from our server. You now have sole ownership - no one else can control your keyname.</div>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
@@ -334,7 +334,7 @@
     let claimedName = null;
     let claimedSecret = null;
 
-    // ── LOCAL STORAGE FOR CLAIMED HANDLES ──
+    // ── LOCAL STORAGE FOR CLAIMED KEYNAMES ──
     const HANDLES_KEY = 'faucet:handles';
 
     function getSavedHandles() {
@@ -342,18 +342,18 @@
     }
 
     function saveHandle(name, cert, secret) {
-        const handles = getSavedHandles();
-        if (handles.find(h => h.name === name)) return;
-        handles.unshift({ name, cert, secret, ts: Date.now() });
-        localStorage.setItem(HANDLES_KEY, JSON.stringify(handles));
+        const keynames = getSavedHandles();
+        if (keynames.find(h => h.name === name)) return;
+        keynames.unshift({ name, cert, secret, ts: Date.now() });
+        localStorage.setItem(HANDLES_KEY, JSON.stringify(keynames));
     }
 
     function renderSavedHandles() {
-        const handles = getSavedHandles();
-        if (handles.length === 0) { $('yourHandles').classList.add('hidden'); return; }
+        const keynames = getSavedHandles();
+        if (keynames.length === 0) { $('yourHandles').classList.add('hidden'); return; }
         $('yourHandles').classList.remove('hidden');
         const list = $('yourHandlesList');
-        list.innerHTML = handles.map((h, i) => `
+        list.innerHTML = keynames.map((h, i) => `
             <div class="px-5 py-3 flex items-center gap-3">
                 <div class="flex-1 min-w-0">
                     <div class="font-mono text-[14px] font-bold text-accent truncate">${h.name}.genesis@key</div>
@@ -405,7 +405,7 @@
         // Reset claim UI
         $('keypairReveal').classList.add('hidden');
         $('claimButtons').classList.remove('hidden');
-        $('claimBtn').innerHTML = '<iconify-icon icon="solar:pen-new-round-linear" class="text-sm"></iconify-icon> Claim handle';
+        $('claimBtn').innerHTML = '<iconify-icon icon="solar:pen-new-round-linear" class="text-sm"></iconify-icon> Claim keyname';
         $('claimBtn').style.background = '';
         $('claimBtn').style.cursor = '';
         $('claimBtn').disabled = false;
@@ -469,7 +469,7 @@
 
             saveHandle(claimedName, claimedCert, claimedSecret);
             renderSavedHandles();
-            showToast('Handle claimed!', 'success');
+            showToast('Keyname claimed!', 'success');
             $('keypairReveal').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
             fetchPeekNames();
@@ -478,7 +478,7 @@
             btn.classList.remove('loading');
             btn.innerHTML = '<iconify-icon icon="solar:pen-new-round-linear" class="text-sm"></iconify-icon> Setup manually';
             btn.disabled = false;
-            showToast(e.message || 'Failed to claim handle', 'error');
+            showToast(e.message || 'Failed to claim keyname', 'error');
         }
     }
 
@@ -536,12 +536,12 @@
 
     // ── EDITOR HANDOFF ──
     function confirmGoToEditor() {
-        const handle = claimedName + '.genesis@key';
+        const keyname = claimedName + '.genesis@key';
         const data = {};
         if (claimedCert) data.cert = claimedCert;
         if (claimedSecret) data.secret = claimedSecret;
-        sessionStorage.setItem('editor:' + handle, JSON.stringify(data));
-        window.location.href = '/editor/?handle=' + encodeURIComponent(handle);
+        sessionStorage.setItem('editor:' + keyname, JSON.stringify(data));
+        window.location.href = '/editor/?keyname=' + encodeURIComponent(keyname);
     }
 
     // ── INIT ──
