@@ -16,8 +16,12 @@
             </p>
         </header>
 
+        {%- set unlisted_count = section.pages | filter(attribute="extra.unlisted", value=true) | length %}
+        {%- set listed_count = section.pages | length - unlisted_count %}
+
         <ul class="divide-y divide-border-subtle border-y border-border-subtle fade-up fade-up-1">
             {% for post in section.pages %}
+            {%- if post.extra.unlisted | default(value=false) %}{% continue %}{% endif %}
             <li>
                 <a href="{{ post.permalink }}" class="group block py-7 transition-colors hover:bg-surface/40 -mx-4 px-4 rounded">
                     <div class="flex items-baseline justify-between gap-6 mb-2">
@@ -38,7 +42,7 @@
             {% endfor %}
         </ul>
 
-        {% if section.pages | length == 0 %}
+        {% if listed_count == 0 %}
         <div class="text-center py-20 text-txt-muted font-mono text-[12px]">
             No posts yet.
         </div>
